@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Kwestionariusze: PSS-10 + BRUMS-PL + VAS (Eksport CSV)</title>
+<title>Kwestionariusze: DASS-21 + BRUMS-PL + VAS (Eksport CSV)</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -213,7 +213,13 @@
     line-height: 1.4;
   }
 
-  .likert-options {
+  .likert-options-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .likert-options-5 {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 6px;
@@ -417,7 +423,7 @@
   <!-- 1. KONFIGURACJA -->
   <div id="screen-setup">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <span class="badge">PSS-10 + BRUMS-PL + VAS</span>
+      <span class="badge">DASS-21 + BRUMS-PL + VAS</span>
       <span style="font-size:0.82rem; color:var(--muted);">Zapis wyników do CSV</span>
     </div>
     <h1>Kwestionariusze psychologiczne</h1>
@@ -436,23 +442,23 @@
     </div>
 
     <div class="form-group">
-      <label>Szybki wybór punktu z protokołu:</label>
+      <label>Szybki wybór punktu z protokołu (wizyty co 2 tyg.):</label>
       <div class="quick-tags">
-        <button type="button" class="tag-btn" data-tp="T1_0min" data-pss="1" data-brums="1" data-vas="1" data-demo="1">T1 – 0' (PSS-10 + BRUMS + VAS + Metryczka)</button>
-        <button type="button" class="tag-btn" data-tp="T1_30min" data-pss="0" data-brums="1" data-vas="1" data-demo="0">T1 – 30' po EP (BRUMS + VAS)</button>
-        <button type="button" class="tag-btn" data-tp="T2_0min" data-pss="1" data-brums="1" data-vas="1" data-demo="0">T2 – 0' (PSS-10 + BRUMS + VAS)</button>
-        <button type="button" class="tag-btn" data-tp="T2_30min" data-pss="0" data-brums="1" data-vas="1" data-demo="0">T2 – 30' po EP (BRUMS + VAS)</button>
-        <button type="button" class="tag-btn" data-tp="T3_0min" data-pss="1" data-brums="1" data-vas="1" data-demo="0">T3 – 0' (PSS-10 + BRUMS + VAS)</button>
-        <button type="button" class="tag-btn" data-tp="T3_30min" data-pss="0" data-brums="1" data-vas="1" data-demo="0">T3 – 30' po EP (BRUMS + VAS)</button>
-        <button type="button" class="tag-btn" data-tp="T4_0min" data-pss="1" data-brums="1" data-vas="1" data-demo="0">T4 – 0' (PSS-10 + BRUMS + VAS)</button>
-        <button type="button" class="tag-btn" data-tp="T4_30min" data-pss="0" data-brums="1" data-vas="1" data-demo="0">T4 – 30' po EP (BRUMS + VAS)</button>
+        <button type="button" class="tag-btn" data-tp="T1_0min" data-dass="1" data-brums="1" data-vas="1" data-demo="1">T1 – 0' (DASS-21 + BRUMS + VAS + Metryczka)</button>
+        <button type="button" class="tag-btn" data-tp="T1_30min" data-dass="0" data-brums="1" data-vas="1" data-demo="0">T1 – 30' po EP (BRUMS + VAS)</button>
+        <button type="button" class="tag-btn" data-tp="T2_0min" data-dass="1" data-brums="1" data-vas="1" data-demo="0">T2 – 0' (DASS-21 + BRUMS + VAS)</button>
+        <button type="button" class="tag-btn" data-tp="T2_30min" data-dass="0" data-brums="1" data-vas="1" data-demo="0">T2 – 30' po EP (BRUMS + VAS)</button>
+        <button type="button" class="tag-btn" data-tp="T3_0min" data-dass="1" data-brums="1" data-vas="1" data-demo="0">T3 – 0' (DASS-21 + BRUMS + VAS)</button>
+        <button type="button" class="tag-btn" data-tp="T3_30min" data-dass="0" data-brums="1" data-vas="1" data-demo="0">T3 – 30' po EP (BRUMS + VAS)</button>
+        <button type="button" class="tag-btn" data-tp="T4_0min" data-dass="1" data-brums="1" data-vas="1" data-demo="0">T4 – 0' (DASS-21 + BRUMS + VAS)</button>
+        <button type="button" class="tag-btn" data-tp="T4_30min" data-dass="0" data-brums="1" data-vas="1" data-demo="0">T4 – 30' po EP (BRUMS + VAS)</button>
       </div>
     </div>
 
     <div style="margin-top: 16px;">
       <label class="checkbox-row">
-        <input type="checkbox" id="chk-pss" checked>
-        <span>Wypełnij <strong>PSS-10</strong> (Skala Odczuwanego Stresu – 10 pytań, ostatni miesiąc)</span>
+        <input type="checkbox" id="chk-dass" checked>
+        <span>Wypełnij <strong>DASS-21</strong> (Skala Depresji, Lęku i Stresu – 21 pozycji, ostatni tydzień)</span>
       </label>
 
       <label class="checkbox-row">
@@ -474,21 +480,21 @@
     <button type="button" class="btn" id="btn-start">Rozpocznij wypełnianie</button>
   </div>
 
-  <!-- 2. EKRAN PSS-10 -->
-  <div id="screen-pss" class="hidden">
+  <!-- 2. EKRAN DASS-21 -->
+  <div id="screen-dass" class="hidden">
     <div class="task-header">
-      <span class="badge">PSS-10 (Adaptacja: Juczyński i Ogińska-Bulik)</span>
-      <span id="pss-meta"></span>
+      <span class="badge">DASS-21 (Lovibond &amp; Lovibond; Polska adaptacja)</span>
+      <span id="dass-meta"></span>
     </div>
 
     <div class="instruction-box">
-      Pytania zawarte w tej skali dotyczą Twoich myśli i odczuć związanych z doświadczanymi <strong>w ostatnim miesiącu</strong> zdarzeniami. W każdym pytaniu wskaż, jak często myślałeś/aś i odczuwałeś/aś w podany sposób. Najlepiej odpowiadać w miarę szybko, wybierając odpowiedź najbardziej trafną.
+      Przeczytaj uważnie każde z poniższych stwierdzeń i wybierz odpowiedź, która najlepiej określa, w jakim stopniu dane stwierdzenie odnosiło się do Ciebie <strong>w ciągu ostatniego tygodnia</strong>. Nie ma tu dobrych ani złych odpowiedzi – nie zastanawiaj się zbyt długo nad żadnym stwierdzeniem.
     </div>
 
-    <div id="pss-container" class="q-list"></div>
-    <div id="pss-error" class="error-banner">Proszę odpowiedzieć na wszystkie podświetlone pytania PSS-10 przed przejściem dalej.</div>
+    <div id="dass-container" class="q-list"></div>
+    <div id="dass-error" class="error-banner">Proszę odpowiedzieć na wszystkie podświetlone stwierdzenia DASS-21 przed przejściem dalej.</div>
 
-    <button type="button" class="btn" style="margin-top: 18px;" id="btn-submit-pss">Zapisz PSS-10 i przejdź dalej</button>
+    <button type="button" class="btn" style="margin-top: 18px;" id="btn-submit-dass">Zapisz DASS-21 i przejdź dalej</button>
   </div>
 
   <!-- 3. EKRAN BRUMS-PL -->
@@ -595,9 +601,9 @@
 
     <!-- Ukryty podgląd wyników wyłącznie dla badacza (po kliknięciu przycisku) -->
     <div id="researcher-results-panel" class="hidden" style="border-top: 1px dashed var(--border); padding-top: 16px; margin-top: 16px;">
-      <div id="summary-pss-block" class="hidden">
-        <div class="section-title">Podgląd badacza: Skala Odczuwanego Stresu (PSS-10)</div>
-        <div class="stats-grid" id="pss-stats"></div>
+      <div id="summary-dass-block" class="hidden">
+        <div class="section-title">Podgląd badacza: DASS-21 (Wyniki standardowe ×2 oraz surowe)</div>
+        <div class="stats-grid" id="dass-stats"></div>
       </div>
 
       <div id="summary-brums-block" class="hidden">
@@ -622,25 +628,36 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  const PSS_ITEMS = [
-    { id: 1, reverse: false, text: "Jak często w ciągu ostatniego miesiąca byłeś/aś zdenerwowany/a, ponieważ zdarzyło się coś niespodziewanego?" },
-    { id: 2, reverse: false, text: "Jak często w ciągu ostatniego miesiąca czułeś/aś, że ważne sprawy w twoim życiu wymykają ci się spod kontroli?" },
-    { id: 3, reverse: false, text: "Jak często w ciągu ostatniego miesiąca odczuwałeś/aś zdenerwowanie i napięcie?" },
-    { id: 4, reverse: true,  text: "Jak często w ciągu ostatniego miesiąca byłeś/aś przekonany/a, że jesteś w stanie poradzić sobie z problemami osobistymi?" },
-    { id: 5, reverse: true,  text: "Jak często w ciągu ostatniego miesiąca czułeś/aś, że sprawy układają się po twojej myśli?" },
-    { id: 6, reverse: false, text: "Jak często w ciągu ostatniego miesiąca stwierdzałeś/aś, że nie radzisz sobie ze wszystkimi obowiązkami?" },
-    { id: 7, reverse: true,  text: "Jak często w ciągu ostatniego miesiąca potrafiłeś/aś opanować swoje rozdrażnienie?" },
-    { id: 8, reverse: true,  text: "Jak często w ciągu ostatniego miesiąca czułeś/aś, że wszystko ci wychodzi?" },
-    { id: 9, reverse: false, text: "Jak często w ciągu ostatniego miesiąca złościłeś/aś się, ponieważ nie miałeś/aś wpływu na to co się zdarzyło?" },
-    { id: 10, reverse: false, text: "Jak często w ciągu ostatniego miesiąca czułeś/aś, że nie możesz przezwyciężyć narastających trudności?" }
+  // DASS-21 (Lovibond & Lovibond) - 21 pozycji, skala 0-3, podskale: D (Depression), A (Anxiety), S (Stress)
+  const DASS_ITEMS = [
+    { id: 1,  scale: "S", text: "Trudno mi było się uspokoić / wyciszyć" },
+    { id: 2,  scale: "A", text: "Czułem/am suchość w ustach" },
+    { id: 3,  scale: "D", text: "Wydawało mi się, że nie potrafię przeżywać żadnych pozytywnych uczuć" },
+    { id: 4,  scale: "A", text: "Miałem/am trudności z oddychaniem (np. nadmiernie szybki oddech, zadyszka bez wysiłku fizycznego)" },
+    { id: 5,  scale: "D", text: "Trudno mi było zebrać się w sobie, żeby zabrać się za cokolwiek" },
+    { id: 6,  scale: "S", text: "Miałem/am skłonność do przesadnego reagowania na różne sytuacje" },
+    { id: 7,  scale: "A", text: "Odczuwałem/am drżenie (np. rąk)" },
+    { id: 8,  scale: "S", text: "Czułem/am, że zużywam dużo energii nerwowej" },
+    { id: 9,  scale: "A", text: "Martwiłem/am się sytuacjami, w których mógłbym/mogłabym spanikować i zrobić z siebie pośmiewisko" },
+    { id: 10, scale: "D", text: "Czułem/am, że nie mam na co czekać w przyszłości" },
+    { id: 11, scale: "S", text: "Łapałem/am się na tym, że staję się poddenerwowany/a" },
+    { id: 12, scale: "S", text: "Trudno mi było się zrelaksować" },
+    { id: 13, scale: "D", text: "Czułem/am się przygnębiony/a i smutny/a" },
+    { id: 14, scale: "S", text: "Byłem/am nietolerancyjny/a wobec wszystkiego, co przeszkadzało mi w tym, co akurat robiłem/am" },
+    { id: 15, scale: "A", text: "Czułem/am, że jestem bliski/a paniki" },
+    { id: 16, scale: "D", text: "Nie potrafiłem/am niczym się entuzjazmować" },
+    { id: 17, scale: "D", text: "Czułem/am, że jako osoba jestem niewiele wart/a" },
+    { id: 18, scale: "S", text: "Czułem/am, że jestem dość drażliwy/a (łatwo mnie urazić)" },
+    { id: 19, scale: "A", text: "Byłem/am świadomy/a pracy mojego serca mimo braku wysiłku fizycznego (np. poczucie przyspieszonego bicia lub przerw w pracy serca)" },
+    { id: 20, scale: "A", text: "Czułem/am strach bez żadnego wyraźnego powodu" },
+    { id: 21, scale: "D", text: "Czułem/am, że życie nie ma sensu" }
   ];
 
-  const PSS_OPTIONS = [
-    { val: 0, label: "Nigdy" },
-    { val: 1, label: "Prawie nigdy" },
-    { val: 2, label: "Czasem" },
-    { val: 3, label: "Dość często" },
-    { val: 4, label: "Bardzo często" }
+  const DASS_OPTIONS = [
+    { val: 0, label: "Wcale mnie to nie dotyczyło" },
+    { val: 1, label: "Dotyczyło mnie w pewnym stopniu" },
+    { val: 2, label: "Dotyczyło mnie w znacznym stopniu" },
+    { val: 3, label: "Dotyczyło mnie w bardzo dużym stopniu" }
   ];
 
   const BRUMS_ITEMS = [
@@ -713,17 +730,17 @@ document.addEventListener('DOMContentLoaded', function() {
     participantId: '',
     timepoint: '',
     timestamp: '',
-    doPss: true,
+    doDass: true,
     doBrums: true,
     doDemo: true,
     doVas: true,
-    pssData: null,
+    dassData: null,
     brumsData: null,
     vasData: null
   };
 
   function showScreen(screenId) {
-    ['screen-setup', 'screen-pss', 'screen-brums', 'screen-vas', 'screen-summary'].forEach(id => {
+    ['screen-setup', 'screen-dass', 'screen-brums', 'screen-vas', 'screen-summary'].forEach(id => {
       document.getElementById(id).classList.add('hidden');
     });
     document.getElementById(screenId).classList.remove('hidden');
@@ -734,7 +751,7 @@ document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.tag-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.getElementById('timepoint-input').value = btn.dataset.tp;
-      document.getElementById('chk-pss').checked = (btn.dataset.pss === '1');
+      document.getElementById('chk-dass').checked = (btn.dataset.dass === '1');
       document.getElementById('chk-brums').checked = (btn.dataset.brums === '1');
       document.getElementById('chk-vas').checked = (btn.dataset.vas === '1');
       document.getElementById('chk-demo').checked = (btn.dataset.demo === '1');
@@ -755,29 +772,29 @@ document.addEventListener('DOMContentLoaded', function() {
       alert('Wpisz ID badanego przed rozpoczęciem.');
       return;
     }
-    const doPss = document.getElementById('chk-pss').checked;
+    const doDass = document.getElementById('chk-dass').checked;
     const doBrums = document.getElementById('chk-brums').checked;
     const doVas = document.getElementById('chk-vas').checked;
 
-    if (!doPss && !doBrums && !doVas) {
-      alert('Zaznacz przynajmniej jeden kwestionariusz (PSS-10, BRUMS-PL lub VAS).');
+    if (!doDass && !doBrums && !doVas) {
+      alert('Zaznacz przynajmniej jeden kwestionariusz (DASS-21, BRUMS-PL lub VAS).');
       return;
     }
 
     state.participantId = pid;
     state.timepoint = document.getElementById('timepoint-input').value.trim() || 'POMIAR_1';
     state.timestamp = new Date().toISOString();
-    state.doPss = doPss;
+    state.doDass = doDass;
     state.doBrums = doBrums;
     state.doDemo = document.getElementById('chk-demo').checked && doBrums;
     state.doVas = doVas;
-    state.pssData = null;
+    state.dassData = null;
     state.brumsData = null;
     state.vasData = null;
 
-    if (state.doPss) {
-      renderPssForm();
-      showScreen('screen-pss');
+    if (state.doDass) {
+      renderDassForm();
+      showScreen('screen-dass');
     } else if (state.doBrums) {
       renderBrumsForm();
       showScreen('screen-brums');
@@ -787,23 +804,29 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  // Renderowanie PSS-10
-  function renderPssForm() {
-    document.getElementById('pss-meta').textContent = `ID: ${state.participantId} | Punkt: ${state.timepoint}`;
-    document.getElementById('pss-error').style.display = 'none';
-    const container = document.getElementById('pss-container');
+  // Renderowanie DASS-21
+  function renderDassForm() {
+    document.getElementById('dass-meta').textContent = `ID: ${state.participantId} | Punkt: ${state.timepoint}`;
+    document.getElementById('dass-error').style.display = 'none';
+
+    const btnDass = document.getElementById('btn-submit-dass');
+    if (state.doBrums) btnDass.textContent = 'Zapisz DASS-21 i przejdź do BRUMS-PL';
+    else if (state.doVas) btnDass.textContent = 'Zapisz DASS-21 i przejdź do skal VAS';
+    else btnDass.textContent = 'Zapisz i zakończ';
+
+    const container = document.getElementById('dass-container');
     container.innerHTML = '';
 
-    PSS_ITEMS.forEach(item => {
+    DASS_ITEMS.forEach(item => {
       const div = document.createElement('div');
       div.className = 'q-item';
-      div.id = `pss-row-${item.id}`;
+      div.id = `dass-row-${item.id}`;
 
       let opts = '';
-      PSS_OPTIONS.forEach(opt => {
+      DASS_OPTIONS.forEach(opt => {
         opts += `
           <label class="likert-label">
-            <input type="radio" name="pss_q_${item.id}" value="${opt.val}">
+            <input type="radio" name="dass_q_${item.id}" value="${opt.val}">
             <span>${opt.label}</span>
             <span class="likert-score">(${opt.val})</span>
           </label>
@@ -812,7 +835,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       div.innerHTML = `
         <div class="q-title">${item.id}. ${item.text}</div>
-        <div class="likert-options">${opts}</div>
+        <div class="likert-options-4">${opts}</div>
       `;
       div.querySelectorAll('input').forEach(inp => {
         inp.addEventListener('change', () => div.classList.remove('unanswered'));
@@ -821,40 +844,46 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  document.getElementById('btn-submit-pss').addEventListener('click', () => {
+  document.getElementById('btn-submit-dass').addEventListener('click', () => {
     let valid = true;
-    const rawAnswers = {};
-    const scoredAnswers = {};
-    let totalScore = 0;
+    const answers = {};
+    let rawD = 0, rawA = 0, rawS = 0;
 
-    PSS_ITEMS.forEach(item => {
-      const checked = document.querySelector(`input[name="pss_q_${item.id}"]:checked`);
-      const row = document.getElementById(`pss-row-${item.id}`);
+    DASS_ITEMS.forEach(item => {
+      const checked = document.querySelector(`input[name="dass_q_${item.id}"]:checked`);
+      const row = document.getElementById(`dass-row-${item.id}`);
       if (!checked) {
         row.classList.add('unanswered');
         valid = false;
       } else {
         row.classList.remove('unanswered');
-        const raw = parseInt(checked.value, 10);
-        const scored = item.reverse ? (4 - raw) : raw;
-        rawAnswers[item.id] = raw;
-        scoredAnswers[item.id] = scored;
-        totalScore += scored;
+        const val = parseInt(checked.value, 10);
+        answers[item.id] = val;
+        if (item.scale === 'D') rawD += val;
+        else if (item.scale === 'A') rawA += val;
+        else if (item.scale === 'S') rawS += val;
       }
     });
 
     if (!valid) {
-      document.getElementById('pss-error').style.display = 'block';
-      const firstErr = document.querySelector('#pss-container .unanswered');
+      document.getElementById('dass-error').style.display = 'block';
+      const firstErr = document.querySelector('#dass-container .unanswered');
       if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
 
-    let level = 'Przeciętny (14–19 pkt)';
-    if (totalScore <= 13) level = 'Niski poziom stresu (0–13 pkt)';
-    else if (totalScore >= 20) level = 'Wysoki poziom stresu (20–40 pkt)';
+    // W DASS-21 podskale mnoży się przez 2, aby uzyskać pełny zakres DASS-42 (0-42 pkt)
+    const stdD = rawD * 2;
+    const stdA = rawA * 2;
+    const stdS = rawS * 2;
+    const rawTotal = rawD + rawA + rawS;
+    const stdTotal = stdD + stdA + stdS;
 
-    state.pssData = { rawAnswers, scoredAnswers, totalScore, level };
+    state.dassData = {
+      answers,
+      raw: { D: rawD, A: rawA, S: rawS, Total: rawTotal },
+      std: { D: stdD, A: stdA, S: stdS, Total: stdTotal }
+    };
 
     if (state.doBrums) {
       renderBrumsForm();
@@ -897,7 +926,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       div.innerHTML = `
         <div class="q-title">${item.id}. ${item.text}</div>
-        <div class="likert-options">${opts}</div>
+        <div class="likert-options-5">${opts}</div>
       `;
       div.querySelectorAll('input').forEach(inp => {
         inp.addEventListener('change', () => div.classList.remove('unanswered'));
@@ -1028,7 +1057,7 @@ document.addEventListener('DOMContentLoaded', function() {
     finishAndSave();
   });
 
-  // Zakończenie: pokazuje ekran podziękowania (bez wyników dla badanego!) i automatycznie pobiera CSV
+  // Zakończenie: ekran podziękowania bez wyników + automatyczny eksport CSV
   function finishAndSave() {
     showScreen('screen-summary');
     document.getElementById('summary-meta').innerHTML = `ID: <strong>${state.participantId}</strong> | Punkt: <strong>${state.timepoint}</strong>`;
@@ -1037,18 +1066,34 @@ document.addEventListener('DOMContentLoaded', function() {
     panel.classList.add('hidden');
     document.getElementById('btn-toggle-preview').textContent = 'Podgląd (Badacz)';
 
-    const pssBlock = document.getElementById('summary-pss-block');
-    if (state.pssData) {
-      pssBlock.classList.remove('hidden');
-      document.getElementById('pss-stats').innerHTML = `
+    const dassBlock = document.getElementById('summary-dass-block');
+    if (state.dassData) {
+      dassBlock.classList.remove('hidden');
+      const d = state.dassData;
+      document.getElementById('dass-stats').innerHTML = `
         <div class="stat-card">
-          <div class="stat-label">Wynik ogólny PSS-10</div>
-          <div class="stat-val" style="color:var(--accent)">${state.pssData.totalScore} <span style="font-size:0.85rem;color:var(--muted)">/ 40 pkt</span></div>
-          <div class="stat-sub">${state.pssData.level}</div>
+          <div class="stat-label">Stres (Stress ×2)</div>
+          <div class="stat-val" style="color:var(--accent)">${d.std.S} <span style="font-size:0.85rem;color:var(--muted)">/ 42</span></div>
+          <div class="stat-sub">Surowy: ${d.raw.S} / 21</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Lęk (Anxiety ×2)</div>
+          <div class="stat-val" style="color:var(--warning)">${d.std.A} <span style="font-size:0.85rem;color:var(--muted)">/ 42</span></div>
+          <div class="stat-sub">Surowy: ${d.raw.A} / 21</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Depresja (Depression ×2)</div>
+          <div class="stat-val">${d.std.D} <span style="font-size:0.85rem;color:var(--muted)">/ 42</span></div>
+          <div class="stat-sub">Surowy: ${d.raw.D} / 21</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Wynik ogólny (×2)</div>
+          <div class="stat-val" style="color:var(--accent)">${d.std.Total} <span style="font-size:0.85rem;color:var(--muted)">/ 126</span></div>
+          <div class="stat-sub">Surowy: ${d.raw.Total} / 63</div>
         </div>
       `;
     } else {
-      pssBlock.classList.add('hidden');
+      dassBlock.classList.add('hidden');
     }
 
     const brumsBlock = document.getElementById('summary-brums-block');
@@ -1126,16 +1171,17 @@ document.addEventListener('DOMContentLoaded', function() {
     csv.push(`${state.participantId};${state.timepoint};${state.timestamp}`);
     csv.push('');
 
-    if (state.pssData) {
-      csv.push(`# PSS-10 WYNIK OGOLNY (po rekodowaniu pozycji 4, 5, 7, 8)`);
-      csv.push(`ID_Badanego;Punkt_Pomiarowy;PSS10_Suma_0_40;Interpretacja`);
-      csv.push(`${state.participantId};${state.timepoint};${state.pssData.totalScore};${state.pssData.level}`);
+    if (state.dassData) {
+      const d = state.dassData;
+      csv.push(`# DASS-21 PODSUMOWANIE PODSKAL (Surowe 0-21 oraz Standardowe x2: 0-42)`);
+      csv.push(`ID_Badanego;Punkt_Pomiarowy;Depression_Raw;Anxiety_Raw;Stress_Raw;Total_Raw;Depression_x2;Anxiety_x2;Stress_x2;Total_x2`);
+      csv.push(`${state.participantId};${state.timepoint};${d.raw.D};${d.raw.A};${d.raw.S};${d.raw.Total};${d.std.D};${d.std.A};${d.std.S};${d.std.Total}`);
       csv.push('');
 
-      csv.push(`# PSS-10 SZCZEGOLOWE ODPOWIEDZI`);
-      csv.push(`Nr_Pytania;Odwrotna_Punktacja;Surowa_Odpowiedz_0_4;Punktacja_Po_Rekodowaniu`);
-      PSS_ITEMS.forEach(item => {
-        csv.push(`${item.id};${item.reverse ? 1 : 0};${state.pssData.rawAnswers[item.id]};${state.pssData.scoredAnswers[item.id]}`);
+      csv.push(`# DASS-21 POJEDYNCZE POZYCJE (0-3)`);
+      csv.push(`Nr_Pytania;Podskala;Stwierdzenie;Odpowiedz_0_3`);
+      DASS_ITEMS.forEach(item => {
+        csv.push(`${item.id};${item.scale};${item.text};${d.answers[item.id]}`);
       });
       csv.push('');
     }
@@ -1175,12 +1221,13 @@ document.addEventListener('DOMContentLoaded', function() {
     let wideHeaders = ['ID_Badanego', 'Punkt_Pomiarowy', 'Data_Czas'];
     let wideValues = [state.participantId, state.timepoint, state.timestamp];
 
-    if (state.pssData) {
-      wideHeaders.push('PSS10_Total');
-      wideValues.push(state.pssData.totalScore);
-      PSS_ITEMS.forEach(item => {
-        wideHeaders.push(`PSS_${item.id}`);
-        wideValues.push(state.pssData.scoredAnswers[item.id]);
+    if (state.dassData) {
+      const d = state.dassData;
+      wideHeaders.push('DASS_D_Raw', 'DASS_A_Raw', 'DASS_S_Raw', 'DASS_Total_Raw', 'DASS_D_x2', 'DASS_A_x2', 'DASS_S_x2', 'DASS_Total_x2');
+      wideValues.push(d.raw.D, d.raw.A, d.raw.S, d.raw.Total, d.std.D, d.std.A, d.std.S, d.std.Total);
+      DASS_ITEMS.forEach(item => {
+        wideHeaders.push(`DASS_${item.id}_${item.scale}`);
+        wideValues.push(d.answers[item.id]);
       });
     }
     if (state.brumsData) {
