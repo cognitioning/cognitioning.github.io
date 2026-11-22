@@ -630,34 +630,34 @@
 document.addEventListener('DOMContentLoaded', function() {
   // DASS-21 (Lovibond & Lovibond) - 21 pozycji, skala 0-3, podskale: D (Depression), A (Anxiety), S (Stress)
   const DASS_ITEMS = [
-    { id: 1,  scale: "S", text: "Trudno mi było się uspokoić / wyciszyć" },
-    { id: 2,  scale: "A", text: "Czułem/am suchość w ustach" },
-    { id: 3,  scale: "D", text: "Wydawało mi się, że nie potrafię przeżywać żadnych pozytywnych uczuć" },
-    { id: 4,  scale: "A", text: "Miałem/am trudności z oddychaniem (np. nadmiernie szybki oddech, zadyszka bez wysiłku fizycznego)" },
-    { id: 5,  scale: "D", text: "Trudno mi było zebrać się w sobie, żeby zabrać się za cokolwiek" },
-    { id: 6,  scale: "S", text: "Miałem/am skłonność do przesadnego reagowania na różne sytuacje" },
-    { id: 7,  scale: "A", text: "Odczuwałem/am drżenie (np. rąk)" },
-    { id: 8,  scale: "S", text: "Czułem/am, że zużywam dużo energii nerwowej" },
-    { id: 9,  scale: "A", text: "Martwiłem/am się sytuacjami, w których mógłbym/mogłabym spanikować i zrobić z siebie pośmiewisko" },
-    { id: 10, scale: "D", text: "Czułem/am, że nie mam na co czekać w przyszłości" },
-    { id: 11, scale: "S", text: "Łapałem/am się na tym, że staję się poddenerwowany/a" },
-    { id: 12, scale: "S", text: "Trudno mi było się zrelaksować" },
-    { id: 13, scale: "D", text: "Czułem/am się przygnębiony/a i smutny/a" },
-    { id: 14, scale: "S", text: "Byłem/am nietolerancyjny/a wobec wszystkiego, co przeszkadzało mi w tym, co akurat robiłem/am" },
-    { id: 15, scale: "A", text: "Czułem/am, że jestem bliski/a paniki" },
-    { id: 16, scale: "D", text: "Nie potrafiłem/am niczym się entuzjazmować" },
-    { id: 17, scale: "D", text: "Czułem/am, że jako osoba jestem niewiele wart/a" },
-    { id: 18, scale: "S", text: "Czułem/am, że jestem dość drażliwy/a (łatwo mnie urazić)" },
-    { id: 19, scale: "A", text: "Byłem/am świadomy/a pracy mojego serca mimo braku wysiłku fizycznego (np. poczucie przyspieszonego bicia lub przerw w pracy serca)" },
-    { id: 20, scale: "A", text: "Czułem/am strach bez żadnego wyraźnego powodu" },
-    { id: 21, scale: "D", text: "Czułem/am, że życie nie ma sensu" }
+    { id: 1,  scale: "S", text: "Bardzo trudno było mi się odprężyć" },
+    { id: 2,  scale: "A", text: "Odczuwałem/am suchość w ustacn" },
+    { id: 3,  scale: "D", text: "Nie mogłem/am doświadczać żadnych pozytywnych uczuć" },
+    { id: 4,  scale: "A", text: "Odczuwałem/am trudności w oddychaniu (np. zbyt szybkie oddychanie, uczucie braku oddechu bez wcześniejszego wysiłku fizycznego)" },
+    { id: 5,  scale: "D", text: "Trudno było mi coś zacząć" },
+    { id: 6,  scale: "S", text: "Miałem/am tendencję do nadmiernego reagowania na różne sytuacje" },
+    { id: 7,  scale: "A", text: "Odczuwałem/am drżenia (np. rąk)" },
+    { id: 8,  scale: "S", text: "Używałem/am dużo nerwowej energii" },
+    { id: 9,  scale: "A", text: "Obawiałem/am się sytuacji, kiedy mógłbym/abym wpaść w panikę i zrobić z siebie głupca" },
+    { id: 10, scale: "D", text: "Czułem/am, że nic mnie już w życiu nie spotka" },
+    { id: 11, scale: "S", text: "Czułem/am się podminowany" },
+    { id: 12, scale: "S", text: "Trudno było mi się zrelaksować" },
+    { id: 13, scale: "D", text: "Czułem/am się przybity/a i smutny/a" },
+    { id: 14, scale: "S", text: "Nie mogłem/am znieść, jak cokolwiek przeszkadzało mi w tym, co akurat robiłem/am" },
+    { id: 15, scale: "A", text: "Czułem/am, że jestem bliski/a wpadnięcia w panikę" },
+    { id: 16, scale: "D", text: "Nie mogłem/am się z niczego ucieszyć" },
+    { id: 17, scale: "D", text: "Czułem/am się niewartościową osobą" },
+    { id: 18, scale: "S", text: "Czułem/am,że jestem raczej przewrażliwiony" },
+    { id: 19, scale: "A", text: "Czułem/am bicie swojego serca, kiedy nie wykonywałem/am żadnego wysiłku fizycznego (np. odczuwanie przyspieszenia akcji serca, zamierania serca)" },
+    { id: 20, scale: "A", text: "Czułem/am się przestraszony bez żadnego powodu" },
+    { id: 21, scale: "D", text: "Czułem/am, że życie jest bezwartościowe" }
   ];
 
   const DASS_OPTIONS = [
-    { val: 0, label: "Wcale mnie to nie dotyczyło" },
-    { val: 1, label: "Dotyczyło mnie w pewnym stopniu" },
-    { val: 2, label: "Dotyczyło mnie w znacznym stopniu" },
-    { val: 3, label: "Dotyczyło mnie w bardzo dużym stopniu" }
+    { val: 0, label: "Nie odnosiło się to do mnie w ogóle" },
+    { val: 1, label: "Odnosiło się to do mnie w pewnym stopniu lub przez pewien czas" },
+    { val: 2, label: "Odnosiło się to do mnie w dużym stopniu lub przez długi czas" },
+    { val: 3, label: "Odnosiło się to do mnie w bardzo dużym stopniu lub przez większość czasu" }
   ];
 
   const BRUMS_ITEMS = [
