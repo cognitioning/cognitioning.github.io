@@ -95,7 +95,7 @@
                     Zachowania boiskowe zawodników oraz środowisko drużyny sportowej
                 </h2>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                    Szanowna Studentko / Szanowny Studencie, zapraszamy do udziału w anonimowym badaniu naukowym realizowanym w ramach pracy magisterskiej. Twoim zadaniem będzie wypełnienie krótkiej metryczki oraz trzech krótkich zestawów pytań odnoszących się do Twojego funkcjonowania w zespole sportowym.
+                    Szanowna Studentko / Szanowny Studencie, zapraszamy do udziału w badaniu naukowym realizowanym w ramach pracy magisterskiej. Twoim zadaniem będzie wypełnienie krótkiej metryczki oraz trzech krótkich zestawów pytań odnoszących się do Twojego funkcjonowania w zespole sportowym.
                 </p>
             </div>
 
@@ -104,7 +104,7 @@
                 <label class="flex items-start gap-3 cursor-pointer select-none">
                     <input type="checkbox" id="consent-checkbox" onchange="clearError('box-consent')" class="mt-0.5 w-5 h-5 rounded text-sky-600 focus:ring-sky-500 border-slate-300 cursor-pointer shrink-0">
                     <span class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">
-                        Wyrażam dobrowolną zgodę na udział w badaniu naukowym oraz na przetwarzanie moich w pełni anonimowych odpowiedzi wyłącznie w celach zbiorczych analiz statystycznych. *
+                        Wyrażam dobrowolną zgodę na udział w badaniu naukowym oraz na przetwarzanie moich odpowiedzi wyłącznie w celach zbiorczych analiz statystycznych. *
                     </span>
                 </label>
             </div>
@@ -113,9 +113,15 @@
             <div class="space-y-4 pt-2 border-t border-slate-100">
                 <h3 class="text-base sm:text-lg font-bold text-slate-900">Dane metryczkowe</h3>
 
+                <!-- Numer indeksu -->
+                <div id="box-index" class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1.5 transition-all">
+                    <label for="meta-index" class="block text-sm font-semibold text-slate-800">1. Numer indeksu *</label>
+                    <input type="text" id="meta-index" inputmode="numeric" placeholder="np. 123456" oninput="clearError('box-index')" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-base transition-all">
+                </div>
+
                 <!-- Płeć -->
                 <div id="box-gender" class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2 transition-all">
-                    <label class="block text-sm font-semibold text-slate-800">1. Płeć *</label>
+                    <label class="block text-sm font-semibold text-slate-800">2. Płeć *</label>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <div class="radio-tile">
                             <input type="radio" name="meta_gender" id="gender_k" value="Kobieta" class="sr-only" onchange="clearError('box-gender')">
@@ -134,13 +140,13 @@
 
                 <!-- Wiek -->
                 <div id="box-age" class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1.5 transition-all">
-                    <label for="meta-age" class="block text-sm font-semibold text-slate-800">2. Wiek (w latach) *</label>
+                    <label for="meta-age" class="block text-sm font-semibold text-slate-800">3. Wiek (w latach) *</label>
                     <input type="number" id="meta-age" inputmode="numeric" min="17" max="50" placeholder="np. 20" oninput="clearError('box-age')" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-base transition-all">
                 </div>
 
                 <!-- Główna dyscyplina zespołowa -->
                 <div id="box-sport" class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1.5 transition-all">
-                    <label for="meta-sport" class="block text-sm font-semibold text-slate-800">3. Główna dyscyplina zespołowa (do której odniesiesz odpowiedzi) *</label>
+                    <label for="meta-sport" class="block text-sm font-semibold text-slate-800">4. Główna dyscyplina zespołowa (do której odniesiesz odpowiedzi) *</label>
                     <select id="meta-sport" onchange="clearError('box-sport')" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-sm sm:text-base bg-white transition-all">
                         <option value="">-- Wybierz dyscyplinę --</option>
                         <option value="Siatkówka">Siatkówka</option>
@@ -154,13 +160,13 @@
 
                 <!-- Staż treningowy -->
                 <div id="box-exp" class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1.5 transition-all">
-                    <label for="meta-exp" class="block text-sm font-semibold text-slate-800">4. Staż treningowy w tej dyscyplinie (w latach) *</label>
+                    <label for="meta-exp" class="block text-sm font-semibold text-slate-800">5. Staż treningowy w tej dyscyplinie (w latach) *</label>
                     <input type="number" id="meta-exp" inputmode="decimal" min="0" max="35" step="0.5" placeholder="np. 6 (wpisz 0 jeśli tylko zajęcia WF)" oninput="clearError('box-exp')" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-base transition-all">
                 </div>
 
                 <!-- Poziom rozgrywkowy -->
                 <div id="box-level" class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2 transition-all">
-                    <label class="block text-sm font-semibold text-slate-800">5. Obecny lub najwyższy poziom rozgrywkowy *</label>
+                    <label class="block text-sm font-semibold text-slate-800">6. Obecny lub najwyższy poziom rozgrywkowy *</label>
                     <div class="grid grid-cols-1 gap-2">
                         <div class="radio-tile">
                             <input type="radio" name="meta_level" id="lvl_club" value="Klubowy / ligowy" class="sr-only" onchange="clearError('box-level')">
@@ -334,7 +340,7 @@
 
     <!-- STOPKA -->
     <footer class="py-5 text-center text-xs text-slate-400 px-4">
-        Badanie anonimowe na potrzeby pracy magisterskiej (AWF) • Dziękujemy za rzetelne odpowiedzi
+        Badanie na potrzeby pracy magisterskiej (AWF) • Dziękujemy za rzetelne odpowiedzi
     </footer>
 
     <!-- LOGIKA FORMULARZA I INTEGRACJA Z GOOGLE APPS SCRIPT -->
@@ -552,6 +558,10 @@
 
             if (currentStep === 1) {
                 if (!document.getElementById('consent-checkbox').checked) markError('box-consent');
+
+                const indexVal = document.getElementById('meta-index').value.trim();
+                if (!indexVal) markError('box-index');
+
                 if (!document.querySelector('input[name="meta_gender"]:checked')) markError('box-gender');
 
                 const ageVal = document.getElementById('meta-age').value.trim();
@@ -637,6 +647,7 @@
             return {
                 timestamp: new Date().toISOString(),
                 timestamp_pl: new Date().toLocaleString('pl-PL'),
+                nr_indeksu: document.getElementById('meta-index').value.trim(),
                 plec: document.querySelector('input[name="meta_gender"]:checked').value,
                 wiek: Number(document.getElementById('meta-age').value),
                 dyscyplina: document.getElementById('meta-sport').value,
@@ -714,7 +725,7 @@
 
         function resetForm() {
             document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
-            document.querySelectorAll('input[type="number"], select').forEach(el => el.value = '');
+            document.querySelectorAll('input[type="text"], input[type="number"], select').forEach(el => el.value = '');
             goToStep(1);
         }
 
